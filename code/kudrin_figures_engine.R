@@ -5,11 +5,11 @@
 #    reproduce_kudrin_fig2_fig3.R   Kudrin (2025) Figs. 2 and 3, both rows, plus the projection test
 #    kudrin_style_figures.R         new versions of those figures for any Pi0 and p-hacking method
 #
-#  The method is that of your two replication scripts (and of EKW and Kudrin). For each panel,
+#  The method is that of two replication scripts (and of EKW and Kudrin). For each panel,
 #  a pool of studies is simulated once; each study has an honest t-statistic and one p-hacked
 #  t-statistic per p-hacking method. A meta-sample draws S studies from the pool with replacement
 #  and reports, for each, the p-hacked t-statistic with probability tau and the honest one
-#  otherwise. Every meta-sample goes to your kudrin_tests() and run_test_weight_fast(), called
+#  otherwise. Every meta-sample goes to kudrin_tests() and run_test_weight_fast(), called
 #  with exactly the arguments of the replication scripts. Nothing here changes how a test works:
 #  draw_meta(), ekw_rejections(), one_rep(), summarise_cell() and proj_constants() are the
 #  replication scripts' functions, except that a meta-sample now names the pool column to report.
@@ -19,16 +19,16 @@
 #    - Every cell has its own RNG seed, which depends on S, the panel and tau but not on the row.
 #      Rows that share a pool therefore test the same meta-samples at every tau (common random
 #      numbers); at tau = 0 they agree exactly. A resumed run gives the same numbers as an
-#      uninterrupted one (on the same number of cores). The draws differ from those of your
+#      uninterrupted one (on the same number of cores). The draws differ from those of 
 #      earlier, separate runs.
 #    - New colours, markers, line types and axes, and the legend in a strip below the panels.
 #
-#  Source after your code files. Uses these objects from the global environment:
+#  Source after code files. Uses these objects from the global environment:
 #    CFG, OUT_DIR, POOLS (named list of pool matrices), POOL_KEYS (same names), PROJ.
 ################################################################################
 
 
-## ---- Projection-test constants (your create_basis_stable / compute_epsilons) ---------------
+## ---- Projection-test constants (create_basis_stable / compute_epsilons) ---------------
 
 proj_constants <- function(file) {
   key <- paste(CFG$num_coeffs, CFG$L, CFG$numgrid,
@@ -61,7 +61,7 @@ draw_meta <- function(pool, column, tau, S) {
 
 hyb_name <- function(f) paste0("T_H_hybrid_floor", formatC(f, format = "e", digits = 0))
 
-# EKW (2022) tests on (0, 0.15], called as in your run_sims(); solver failures count as
+# EKW (2022) tests on (0, 0.15], called as in  run_sims(); solver failures count as
 # non-rejections (EKW 2025, footnote 19). The robust caliper test is not in Tests.R.
 ekw_rejections <- function(tstats) {
   ps   <- 2 * pnorm(-abs(tstats))
@@ -160,7 +160,7 @@ cell_key <- function(cell) {
         if (is.null(PROJ)) "no_proj" else PROJ$epsilon_U_pre, CFG$run_ekw, CFG$ekw_J)
 }
 
-# PSOCK cluster, so it also runs on Windows; each worker sources your files.
+# PSOCK cluster, so it also runs on Windows; each worker sources files.
 start_cluster <- function() {
   if (CFG$n_cores <= 1) return(NULL)
   cl <- parallel::makePSOCKcluster(CFG$n_cores)
@@ -271,7 +271,7 @@ tau0_check <- function(res) {
 
 ## ---- Comparison with published curves ---------------------------------------------------
 ## pub: list(tau, tau_ekw, reps, rows = list(<row id> = list(<panel id> = list(T_inf, T_H,
-## T_H_hybrid, EKW_max)))). Your rates minus his on his tau grid; the flag counts taus where the
+## T_H_hybrid, EKW_max)))). Our rates minus his on his tau grid; the flag counts taus where the
 ## gap exceeds 3 standard errors (both simulations plus 0.002 of slack).
 
 compare_with_published <- function(res, S, pub) {

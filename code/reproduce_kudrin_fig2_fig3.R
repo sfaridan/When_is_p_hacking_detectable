@@ -16,7 +16,7 @@
 #          specifications);
 #    panels h = 1, h = 2 and h ~ Pi_hat;  S = 1,000 (Fig. 2) and S = 5,000 (Fig. 3);
 #    tau = 0, 0.1, ..., 1;  1,000 Monte Carlo repetitions per (S, row, panel, tau).
-#    As in EKW/Kudrin, one million studies are simulated once per panel. One call of your
+#    As in EKW/Kudrin, one million studies are simulated once per panel. One call of 
 #    kudrin_draw() gives each study's honest (all controls), thresholded and minimum
 #    t-statistic; with the seed of the two earlier scripts these are the same studies as theirs.
 #    Each meta-sample draws S studies with replacement and reports, for each, the p-hacked
@@ -27,7 +27,7 @@
 #  they test identical honest meta-samples and agree exactly. His Fig. 2 has the same feature
 #  for T_H, T_H^hybrid and the EKW maximum (section 2).
 #
-#  Uses your code only:
+#  Uses  only:
 #    reproduce_kudrin_simulations_functions.R  kudrin_draw()            the DGP
 #    kudrin_tests.R                            kudrin_tests()           T_inf, T_H, T_H^hybrid
 #    functions_all_weighted.R                  run_test_weight_fast()   projection test
@@ -41,7 +41,7 @@
 #    figN_reproduction.pdf/.png       this replication, with the projection test
 #    figN_vs_published.pdf/.png       this replication (solid) over his published curves (faint)
 #    results_fig2_fig3.csv/.rds       rejection rates by S, row, panel, tau and test
-#    comparison_with_published.csv    your curves minus his, with simulation-error flags
+#    comparison_with_published.csv    difference in curves, with simulation-error flags
 #  Fig. 2's cells run first, and its figures are written as soon as they finish. Finished cells
 #  are saved in OUT_DIR/cells, so an interrupted run resumes where it stopped.
 #
@@ -73,7 +73,7 @@ CFG <- list(
   N              = 200,
   gamma_max      = 0.8,
   dgp            = "regression",
-  # Pi_hat = Gamma(shape 1.4134, 1.2980). His footnote 13, and KUDRIN_GAMMA in your DGP file,
+  # Pi_hat = Gamma(shape 1.4134, 1.2980). His footnote 13, and KUDRIN_GAMMA in DGP file,
   # treat 1.2980 as a RATE (mean 1.09). His Fig. 2 is reproduced only when 1.2980 is a SCALE
   # (mean 1.83), presumably MATLAB's gamrnd(a, b) convention: in a Python mirror of the Minimum
   # row, T_inf at tau = 0.5 (h ~ Pi_hat) is 0.31 with the scale and 0.67 with the rate, against his 0.34.
@@ -81,12 +81,12 @@ CFG <- list(
   gamma_second   = 1.2980,
   gamma_param    = "scale",               # "scale" (matches his figure) or "rate" (his footnote)
 
-  # Kudrin tests: your kudrin_tests()
+  # Kudrin tests: kudrin_tests()
   kudrin_boots   = 199,                   # T_inf bootstrap draws (his Monte Carlo used warp-speed)
-  eig_floor      = 1e-8,                  # hybrid metric floor (your default). Extra values, e.g.
+  eig_floor      = 1e-8,                  # hybrid metric floor (default). Extra values, e.g.
                                           # c(1e-8, 1e-4), add hybrid-only sensitivity columns.
 
-  # Projection test: your run_test_weight_fast(), with the paper's settings
+  # Projection test:  run_test_weight_fast(), with the paper's settings
   run_projection = TRUE,
   num_coeffs     = 41,                    # J = 40
   J0             = 20,                    # weights w_j = min(1, (1/p)^(j - J0))
@@ -104,7 +104,7 @@ CFG <- list(
   # EKW tests for the grey line (Tests.R)
   run_ekw        = FALSE,                 # FALSE: plot his published "Max Power of EKW Tests" line
   ekw_J          = 15,                    # bins on (0, 0.15], as in EKW (2025) Table 1
-  # If TRUE, note that your DGP stops the search when the Student-t p-value (df = 196) is
+  # If TRUE, note that DGP stops the search when the Student-t p-value (df = 196) is
   # <= 0.05, i.e. |t| >= 1.972. The reported p-values 2 Phi(-|t|) therefore bunch below 0.0486
   # and their density is flat across 0.05, which weakens the EKW tests anchored exactly at 0.05
   # (Discontinuity; Binomial on [0.04, 0.05]). The other EKW tests, Kudrin's tests (bins end at
@@ -128,7 +128,7 @@ if (QUICK) {
 }
 
 
-## ---- 1. Your code ------------------------------------------------------------------------
+## ---- 1.  ------------------------------------------------------------------------
 
 CODE_FILES  <- file.path(CODE_DIR, c(if (CFG$run_ekw) "Tests.R",
                                      "reproduce_kudrin_simulations_functions.R",
@@ -240,7 +240,7 @@ PUB <- list(
 )
 
 
-## ---- 3. Pools of honest and p-hacked t-statistics (your kudrin_draw) --------------------
+## ---- 3. Pools of honest and p-hacked t-statistics (kudrin_draw) --------------------
 
 draw_effects <- function(panel, n) {
   if (panel == "h1") return(rep(1, n))
@@ -283,7 +283,7 @@ build_pools <- function(file) {
 
 # Reference shares of 2 Phi(-|t|) <= cutoff, from independent replicas of this design: the
 # Thresholding script's (10 million studies per panel; Student-t p-values in the search, as in
-# your DGP; Pi_hat with scale 1.2980) for the honest and thresholded columns, and the Minimum
+# default DGP; Pi_hat with scale 1.2980) for the honest and thresholded columns, and the Minimum
 # script's (2 million studies) for the minimum column. Thresholding and minimum searches have the
 # SAME shares at every cutoff >= 0.05 (both report a significant specification whenever one
 # exists, and the same overall minimum otherwise), so the thresholded column is also checked at
@@ -369,7 +369,7 @@ write.csv(res, file.path(OUT_DIR, "results_fig2_fig3.csv"), row.names = FALSE)
 
 cmp <- do.call(rbind, lapply(CFG$S_values, function(S) compare_with_published(res, S, PUB[[as.character(S)]])))
 write.csv(cmp, file.path(OUT_DIR, "comparison_with_published.csv"), row.names = FALSE)
-message("Your Kudrin tests minus his published curves:")
+message("Reimplemented Kudrin tests minus his published curves:")
 print(cmp, digits = 3)
 tau0_check(res)
 if (length(CFG$eig_floor) > 1) {
