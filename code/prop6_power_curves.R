@@ -302,7 +302,7 @@ STYLE <- list(
   proj       = list(col = "#000000", lty = "solid",    lwd = 1.6, pch = 16, cex = 0.55, plwd = 1.0)
 )
 LEG_LABEL <- list(sig        = sprintf("%s%% level", format(100 * CFG$alpha)),
-                  min_p      = "Any EKW test or p-curve (smallest p)",
+                  min_p      = "Any EKW test or p-curve (min p)",
                   T_inf      = expression(italic(T)[infinity]),
                   T_H        = expression(italic(T)[italic(H)]),
                   T_H_hybrid = expression(italic(T)[italic(H)]^hybrid),
@@ -395,7 +395,7 @@ plot_curves <- function(sm, stem) {
     mtext(XLAB, side = 1, line = 1.5, cex = 0.78)
     mtext("Rejection rate", side = 2, line = 1.9, cex = 0.78, las = 0)
     for (k in c("min_p", "T_inf", "T_H", "T_H_hybrid", "proj")) draw_series(sm$tau, sm[[k]], STYLE[[k]])
-    mtext("Smooth publication bias (Proposition 6)", side = 3, outer = TRUE,
+    mtext("Smooth publication bias", side = 3, outer = TRUE,
           line = 0.25 + 1.1 * length(note), font = 2, cex = 0.95)
     for (j in seq_along(note)) {
       mtext(note[j], side = 3, outer = TRUE, line = 0.25 + 1.1 * (length(note) - j), cex = 0.68)
@@ -411,7 +411,7 @@ TEST_TEX <- c(proj = "Projection test", T_inf = "$T_\\infty$", T_H = "$T_H$",
               T_H_hybrid = "$T_H^{\\mathrm{hyb}}$", EKW_Binomial = "EKW: binomial",
               EKW_Discontinuity = "EKW: density discontinuity", EKW_Fisher = "EKW: Fisher",
               EKW_LCM = "EKW: LCM", EKW_CS1 = "EKW: CS1", EKW_CSUB = "EKW: CSUB", EKW_CS2B = "EKW: CS2B",
-              stouffer = "$p$-curve (Stouffer)", min_p = "Any EKW test or $p$-curve (smallest $p$-value)")
+              stouffer = "$p$-curve (Stouffer)", min_p = "Any EKW test or $p$-curve (min $p$)")
 
 write_tex <- function(sm, file) {
   rows <- vapply(CFG$table_taus, function(x) which(abs(sm$tau - x) < 1e-9)[1], 0L)
@@ -436,11 +436,11 @@ write_tex <- function(sm, file) {
   notes <- paste0(
     sprintf("Rejection rates of %s\\%%-level tests over %d repetitions. ", format(100 * CFG$alpha), as.integer(reps)),
     sprintf(paste0("Each meta-sample has $n = %s$ $t$-statistics. A share $\\tau$ of the studies went through the ",
-                   "publication filter of Proposition 6: true effects $H \\sim N(0, %s)$, $T = H + Z$, and a study is ",
+                   "publication filter: true effects $H \\sim N(0, %s)$, $T = H + Z$, and a study is ",
                    "published with probability $1 - \\exp(-t^2/%s)$; the other studies are honest draws of $T$. "),
             gsub(",", "{,}", format(CFG$n, big.mark = ","), fixed = TRUE), format(CFG$var_h), format(CFG$filter_scale)),
     sprintf(paste0("For $\\tau \\le \\tau^* = %.3f$ the reported $t$-curve satisfies $H_0$ exactly, so the selection is ",
-                   "undetectable there; at $\\tau = 1$ it is the $t$-curve of Proposition 6. Nothing is rounded. "), TAU_STAR),
+                   "undetectable there; at $\\tau = 1$ it is the $t$-curve of the publication filter DGP. Nothing is rounded. "), TAU_STAR),
     sprintf("Projection test: $J = %d$, $J_0 = %s$, centered at %s, %d bootstrap repetitions. ",
             as.integer(CFG$num_coeffs - 1), format(CFG$J0), format(CFG$shift), as.integer(CFG$proj_boots)),
     sprintf(paste0("Kudrin (2025): $T_\\infty$ with %d bootstrap repetitions, $T_H$ and $T_H^{\\mathrm{hyb}}$, with the ",
@@ -453,7 +453,7 @@ write_tex <- function(sm, file) {
     sprintf("Bold: above %.3f, the upper end of the 95\\%% Monte Carlo band around %s\\%%, at a $\\tau$ where $H_0$ holds.",
             CFG$alpha + half, format(100 * CFG$alpha)))
   writeLines(c("\\begin{table}[htbp]", "\\centering",
-               "\\caption{Rejection rates under the DGP of Proposition 6}",
+               "\\caption{Rejection rates under the publication filter DGP.}",
                sprintf("\\label{tab:%s}", TAG), "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
                sprintf("\\begin{tabular}{l%s}", strrep("c", length(rows))), "\\toprule", head, "\\midrule",
                body, "\\bottomrule", "\\end{tabular}", "\\par\\smallskip",
