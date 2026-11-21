@@ -4,9 +4,9 @@ library(Matrix)
 library(tictoc)
 
 # Plateau weights w_j = min(1, (j/J0)^(-p)), j = 0, ..., numcoeffs - 1 (j = 0 gives weight 1)
-create_weights <- function(numcoeffs, p = 4, J0=20) {
+create_weights <- function(numcoeffs, p = 2, J0=20) {
   if (J0 <= 0) stop("J0 must be positive.")
-  if (p <= 0.5) stop("p must exceed 1/2 so that the weights are square-summable.")
+  if (p <= 1) stop("p must exceed 1 so that the weights are square-summable.")
   j <- 0:(numcoeffs - 1)
   pmin(1, ( 1/p)^(j-J0) )
 }
@@ -77,7 +77,7 @@ make_worker <- function(Asum, Rg, coeffs_orig, coeffs_w, p_hat_w, w, n, sn,
 run_test_weight_fast <- function(data, numcoeffs, sigma_Y = 1, shift = 1.96,
                                  L = 6.5, numgrid = 3000, boots = 150, verbose = FALSE,
                                  U = NULL, solver = NULL, solver_boot = NULL, epsilon_U_pre = NULL,
-                                 p = 4, J0 = (numcoeffs - 12), cl = NULL, M = 1e5) {
+                                 p = 2, J0 = 20, cl = NULL, M = 1e5) {
   
   start_time <- Sys.time()
   
