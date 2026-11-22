@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Projection test and split likelihood-ratio tests of $H_0$}
+\label{tab:slr_comparison}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Test & $\tau = 0$ & $\tau = 0.8$ & $\tau = 0.9$ & $\tau = 0.95$ & $\tau = 1$ & Clustered $H_0$ \\
+\midrule
+Projection test & 0.000 & 0.050 & 0.375 & 0.850 & 1.000 & 0.000 \\
+Split LRT, kernel density numerator & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Cross-fit LRT, kernel density numerator & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Split LRT, mixture numerator & 0.000 & 0.000 & 0.025 & 0.350 & 0.800 & 0.000 \\
+Cross-fit LRT, mixture numerator & 0.000 & 0.000 & 0.000 & 0.475 & 0.975 & 0.000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\textit{Notes:} Rejection rates of 5\%-level tests over 40 repetitions. Columns $\tau$: the meta-samples of Figure 5 ($n = 5{,}000$ $t$-statistics; a share $\tau$ of studies passes the publication filter of Proposition 6), on which $H_0$ holds for $\tau \le 0.543$. Clustered $H_0$: 250 articles with 20 $t$-statistics each, sharing a true effect $H \sim N(0, 2)$ and noise with within-article correlation 0.9; every $t$-statistic is $N(H, 1)$ given $H$, so $H_0$ holds exactly. Split LRT: the split likelihood-ratio test of Wasserman, Ramdas and Balakrishnan (2020), which rejects when the split likelihood ratio exceeds $1/\alpha$. Its denominator is a certified upper bound, from Lindsay's (1983) gradient, on the maximal likelihood of half the sample over all $N(\cdot, 1)$ location mixtures. The numerator, fit on the other half, is a Gaussian kernel density estimate with Silverman's bandwidth or the nonparametric maximum likelihood estimate of a $N(\cdot, 0.6^2)$ location mixture; the cross-fit version averages the two directions. Halves are formed by study, or by article in the clustered design. The projection test and the split LRTs see the same meta-samples.\end{minipage}
+\end{table}
