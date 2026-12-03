@@ -1,0 +1,55 @@
+\begin{table}[htbp]
+\centering
+\caption{Projection test across its other tuning parameters, in the designs of Kudrin (2025)}
+\label{tab:tuning_other}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccccc}
+\toprule
+ & & \multicolumn{3}{c}{Size ($\tau = 0$)} & \multicolumn{3}{c}{Thresholding, $\tau = 1$} & \multicolumn{3}{c}{Minimum, $\tau = 1$} & \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
+Setting & $10^3 E$ & $h = 1$ & $h = 2$ & $h \sim \hat{\Pi}$ & $h = 1$ & $h = 2$ & $h \sim \hat{\Pi}$ & $h = 1$ & $h = 2$ & $h \sim \hat{\Pi}$ & Sec. \\
+\midrule
+\multicolumn{12}{l}{\textit{A. $n = 2{,}000$}} \\
+Default & 0.63 & .030 & .060 & .020 & 1.000 & 1.000 & 1.000 & 1.000 & .300 & 1.000 & 0.04 \\
+\addlinespace
+$J = 30$ & 0.63 & .030 & .060 & .020 & 1.000 & 1.000 & 1.000 & 1.000 & .300 & 1.000 & 0.03 \\
+$J = 60$ & 0.63 & .030 & .060 & .020 & 1.000 & 1.000 & 1.000 & 1.000 & .300 & 1.000 & 0.05 \\
+$L = 5$ & 4.99 & .000 & .000 & .000 & 1.000 & 1.000 & 1.000 & 1.000 & .000 & 1.000 & 0.03 \\
+$L = 8$ & 0.47 & .030 & .070 & .020 & 1.000 & 1.000 & 1.000 & 1.000 & .330 & 1.000 & 0.03 \\
+No shift & 0.63 & \textbf{.100} & .010 & \textbf{.100} & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.03 \\
+\addlinespace
+Kudrin's $T_\infty$ &  & .070 & .040 & .020 & 1.000 & 1.000 & 1.000 & 1.000 & .070 & 1.000 & 0.52 \\
+Kudrin's $T_H$ &  & .060 & .010 & .020 & 1.000 & 1.000 & 1.000 & .930 & .090 & .700 & 0.52 \\
+Kudrin's $T_H^{\mathrm{hybrid}}$ &  & .060 & .010 & .020 & 1.000 & 1.000 & 1.000 & 1.000 & .400 & .700 & 0.52 \\
+\midrule
+\multicolumn{12}{l}{\textit{B. $n = 5{,}000$}} \\
+Default & 0.63 & .010 & .060 & .000 & 1.000 & 1.000 & 1.000 & 1.000 & .960 & 1.000 & 0.06 \\
+\addlinespace
+$J = 30$ & 0.63 & .010 & .060 & .000 & 1.000 & 1.000 & 1.000 & 1.000 & .960 & 1.000 & 0.05 \\
+$J = 60$ & 0.63 & .010 & .060 & .000 & 1.000 & 1.000 & 1.000 & 1.000 & .960 & 1.000 & 0.07 \\
+$L = 5$ & 4.99 & .000 & .000 & .000 & 1.000 & 1.000 & 1.000 & 1.000 & .000 & 1.000 & 0.06 \\
+$L = 8$ & 0.47 & .030 & .070 & .000 & 1.000 & 1.000 & 1.000 & 1.000 & .980 & 1.000 & 0.05 \\
+No shift & 0.63 & .050 & .020 & .010 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.05 \\
+\addlinespace
+Kudrin's $T_\infty$ &  & .020 & .020 & .040 & 1.000 & 1.000 & 1.000 & 1.000 & .110 & 1.000 & 1.58 \\
+Kudrin's $T_H$ &  & .040 & .030 & .030 & 1.000 & 1.000 & 1.000 & 1.000 & .090 & 1.000 & 1.58 \\
+Kudrin's $T_H^{\mathrm{hybrid}}$ &  & .040 & .030 & .030 & 1.000 & 1.000 & 1.000 & 1.000 & .620 & 1.000 & 1.58 \\
+\midrule
+\multicolumn{12}{l}{\textit{C. $n = 8{,}000$}} \\
+Default & 0.63 & .020 & .030 & .000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.09 \\
+\addlinespace
+$J = 30$ & 0.63 & .020 & .030 & .000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.07 \\
+$J = 60$ & 0.63 & .020 & .030 & .000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.09 \\
+$L = 5$ & 4.99 & .000 & .000 & .000 & 1.000 & 1.000 & 1.000 & 1.000 & .000 & 1.000 & 0.08 \\
+$L = 8$ & 0.47 & .030 & .040 & .010 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.08 \\
+No shift & 0.63 & .040 & .060 & .030 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.08 \\
+\addlinespace
+Kudrin's $T_\infty$ &  & .040 & .040 & .040 & 1.000 & 1.000 & 1.000 & 1.000 & .190 & 1.000 & 2.82 \\
+Kudrin's $T_H$ &  & .010 & .020 & .010 & 1.000 & 1.000 & 1.000 & 1.000 & .100 & 1.000 & 2.82 \\
+Kudrin's $T_H^{\mathrm{hybrid}}$ &  & .010 & .020 & .010 & 1.000 & 1.000 & 1.000 & 1.000 & .620 & 1.000 & 2.82 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\textit{Notes:} Rejection rates of 5\%-level tests, 100 repetitions per cell. Designs of Kudrin (2025, Figs.~2 and~3), as in Figures~6 and~7: covariate selection with $K = 3$ controls and $N = 200$ observations; true effects $h = 1$, $h = 2$ or $h \sim \hat{\Pi}$. A meta-sample draws $n$ of 200{,}000 simulated studies with replacement, one $t$-statistic per study, and each study is its own cluster. Size ($\tau = 0$): every study reports the specification with all controls. Power ($\tau = 1$): every study reports the specification chosen by thresholding, or the one with the smallest $p$-value. Projection test, defaults (Remark~14): $J = 40$, weights $w_j = \min\{1, (1/2)^{j - J_0}\}$ with $J_0 = 20$, a grid of $n_x = 3{,}000$ points on $[-L, L]$ with $L = 6.5$ plus 0 and 9999, $s_n = n^{-1/3}$, centered at 1.96, 100 bootstrap draws. Rows: the defaults, and the defaults with the settings named changed ($L$ with $n_x$ fixed, so $\delta$ changes too; no shift: the $t$-statistics are not centered at 1.96, Remark~13), and Kudrin's tests. $10^3 E$: the grid error $E(L, \delta)$ of Lemma~7, $\delta = 2L/(n_x - 1)$, times 1,000; the critical value includes $\sqrt{n}\,E$. Kudrin's tests at their defaults: $T_\infty$ with 99 bootstrap draws, $T_H$ and $T_H^{\mathrm{hybrid}}$, sinc kernel with $\kappa = 3$. All tests and settings see the same meta-samples, and all projection settings the same bootstrap resamples. Sec.: median seconds per meta-sample on one core; one call computes all three of Kudrin's tests. Bold: size above 0.093, the upper end of the 95\% Monte Carlo band around 5\%. The projection tests use the warp-speed bootstrap (one bootstrap draw per meta-sample and a pooled critical value), so their seconds are for one draw.\end{minipage}
+\end{table}
