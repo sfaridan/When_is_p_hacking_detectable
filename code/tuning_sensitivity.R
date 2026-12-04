@@ -68,10 +68,10 @@ QUICK <- FALSE   # TRUE: small run that checks the pipeline; FALSE: the settings
 CFG <- list(
   S_values       = c(2000, 5000, 8000),   # t-statistics per meta-sample (referee 5, 3(iii)). With 5000
   # second, its cells get the reproduction's Fig. 3 seeds
-  taus           = c(0, 1),               # 0: size (every study honest); 1: every study p-hacks
+  taus           = c(0, 0.5),               # 0: size (every study honest); 1: every study p-hacks
   reps           = 1000,                  # Monte Carlo repetitions per cell, as in Kudrin's figures
-  rows           = c("threshold", "minimum"),   # p-hacking methods: his top and bottom rows
-  panels         = c("h1", "h2", "hPi"),  # h = 1, h = 2, h ~ Pi_hat
+  rows           = c("minimum"), #c("threshold", "minimum"),   # p-hacking methods: his top and bottom rows
+  panels         = c("hPi"), #c("h1", "h2", "hPi"),  # h = 1, h = 2, h ~ Pi_hat
   alpha          = 0.05,                  # test level, and the significance threshold of the search
   
   # DGP, passed to kudrin_draw(): the reproduction's, so the pools hold the same studies
@@ -85,7 +85,7 @@ CFG <- list(
   gamma_param    = "scale",
   
   # Kudrin tests: kudrin_tests() at its defaults, the same in every setting (benchmarks)
-  run_kudrin     = TRUE,
+  run_kudrin     = FALSE,
   kudrin_boots   = 199,                   # T_inf bootstrap draws
   eig_floor      = 1e-8,                  # hybrid metric floor
   
