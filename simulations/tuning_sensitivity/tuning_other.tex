@@ -13,31 +13,37 @@ Setting & $10^3 E$ & $h \sim \hat{\Pi}$ & $h \sim \hat{\Pi}$ & Sec. \\
 \multicolumn{5}{l}{\textit{A. $n = 2{,}000$}} \\
 Default & 0.63 & .020 & .426 & 1.73 \\
 \addlinespace
-$J = 30$ & 0.63 & .020 & .426 & 1.29 \\
+$J = 30$ & 0.63 & .020 & .426 & 1.26 \\
 $J = 60$ & 0.63 & .020 & .426 & 2.47 \\
-$L = 5$ & 4.99 & .000 & .031 & 1.73 \\
+$L = 5$ & 4.99 & .000 & .031 & 1.74 \\
 $L = 8$ & 0.47 & .023 & .459 & 1.68 \\
-No shift & 0.63 & .025 & .879 & 1.71 \\
+No shift & 0.63 & .025 & .879 & 1.70 \\
+$s_n = 0.5\,n^{-1/3}$ & 0.63 & .037 & .563 & 1.87 \\
+$s_n = 2\,n^{-1/3}$ & 0.63 & .007 & .317 & 1.55 \\
 \midrule
 \multicolumn{5}{l}{\textit{B. $n = 5{,}000$}} \\
-Default & 0.63 & .010 & .844 & 1.89 \\
+Default & 0.63 & .010 & .844 & 1.92 \\
 \addlinespace
-$J = 30$ & 0.63 & .010 & .844 & 1.40 \\
+$J = 30$ & 0.63 & .010 & .844 & 1.41 \\
 $J = 60$ & 0.63 & .010 & .844 & 2.68 \\
-$L = 5$ & 4.99 & .000 & .034 & 1.87 \\
-$L = 8$ & 0.47 & .014 & .870 & 1.90 \\
+$L = 5$ & 4.99 & .000 & .034 & 1.88 \\
+$L = 8$ & 0.47 & .014 & .870 & 1.87 \\
 No shift & 0.63 & .023 & .997 & 1.86 \\
+$s_n = 0.5\,n^{-1/3}$ & 0.63 & .020 & .901 & 1.99 \\
+$s_n = 2\,n^{-1/3}$ & 0.63 & .004 & .751 & 1.74 \\
 \midrule
 \multicolumn{5}{l}{\textit{C. $n = 8{,}000$}} \\
-Default & 0.63 & .008 & .961 & 2.05 \\
+Default & 0.63 & .008 & .961 & 2.01 \\
 \addlinespace
-$J = 30$ & 0.63 & .008 & .961 & 1.50 \\
-$J = 60$ & 0.63 & .008 & .961 & 2.86 \\
-$L = 5$ & 4.99 & .000 & .028 & 2.01 \\
-$L = 8$ & 0.47 & .012 & .977 & 1.99 \\
-No shift & 0.63 & .018 & 1.000 & 2.02 \\
+$J = 30$ & 0.63 & .008 & .961 & 1.48 \\
+$J = 60$ & 0.63 & .008 & .961 & 2.79 \\
+$L = 5$ & 4.99 & .000 & .028 & 1.97 \\
+$L = 8$ & 0.47 & .012 & .977 & 1.95 \\
+No shift & 0.63 & .018 & 1.000 & 2.00 \\
+$s_n = 0.5\,n^{-1/3}$ & 0.63 & .019 & .986 & 2.14 \\
+$s_n = 2\,n^{-1/3}$ & 0.63 & .005 & .932 & 1.84 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\begin{minipage}{\linewidth}\footnotesize\textit{Notes:} Rejection rates of 5\%-level tests, 1{,}000 repetitions per cell. Designs of Kudrin (2025, Figs.~2 and~3), as in Figures~6 and~7: covariate selection with $K = 3$ controls and $N = 200$ observations; true effects $h = 1$, $h = 2$ or $h \sim \hat{\Pi}$. A meta-sample draws $n$ of 1{,}000{,}000 simulated studies with replacement, one $t$-statistic per study, and each study is its own cluster. Size ($\tau = 0$): every study reports the specification with all controls. Power ($\tau = 1$): every study reports the specification chosen by thresholding, or the one with the smallest $p$-value. Projection test, defaults (Remark~14): $J = 40$, weights $w_j = \min\{1, (1/2)^{j - J_0}\}$ with $J_0 = 20$, a grid of $n_x = 3{,}000$ points on $[-L, L]$ with $L = 6.5$ plus 0 and 9999, $s_n = n^{-1/3}$, centered at 1.96, 100 bootstrap draws. Rows: the defaults, and the defaults with the settings named changed ($L$ with $n_x$ fixed, so $\delta$ changes too; no shift: the $t$-statistics are not centered at 1.96, Remark~13). $10^3 E$: the grid error $E(L, \delta)$ of Lemma~7, $\delta = 2L/(n_x - 1)$, times 1,000; the critical value includes $\sqrt{n}\,E$. All tests and settings see the same meta-samples, and all projection settings the same bootstrap resamples. Sec.: median seconds per meta-sample on one core. Bold: size above 0.064, the upper end of the 95\% Monte Carlo band around 5\%.\end{minipage}
+\begin{minipage}{\linewidth}\footnotesize\textit{Notes:} Rejection rates of 5\%-level tests, 1{,}000 repetitions per cell. Designs of Kudrin (2025, Figs.~2 and~3), as in Figures~6 and~7: covariate selection with $K = 3$ controls and $N = 200$ observations; true effects $h = 1$, $h = 2$ or $h \sim \hat{\Pi}$. A meta-sample draws $n$ of 1{,}000{,}000 simulated studies with replacement, one $t$-statistic per study, and each study is its own cluster. Size ($\tau = 0$): every study reports the specification with all controls. Power ($\tau = 1$): every study reports the specification chosen by thresholding, or the one with the smallest $p$-value. Projection test, defaults (Remark~14): $J = 40$, weights $w_j = \min\{1, (1/2)^{j - J_0}\}$ with $J_0 = 20$, a grid of $n_x = 3{,}000$ points on $[-L, L]$ with $L = 6.5$ plus 0 and 9999, $s_n = n^{-1/3}$, centered at 1.96, 100 bootstrap draws. Rows: the defaults, and the defaults with the settings named changed ($L$ with $n_x$ fixed, so $\delta$ changes too; no shift: the $t$-statistics are not centered at 1.96, Remark~13; $s_n$: the step of the bootstrap's numerical derivative). $10^3 E$: the grid error $E(L, \delta)$ of Lemma~7, $\delta = 2L/(n_x - 1)$, times 1,000; the critical value includes $\sqrt{n}\,E$. All tests and settings see the same meta-samples, and all projection settings the same bootstrap resamples. Sec.: median seconds per meta-sample on one core. Bold: size above 0.064, the upper end of the 95\% Monte Carlo band around 5\%.\end{minipage}
 \end{table}
