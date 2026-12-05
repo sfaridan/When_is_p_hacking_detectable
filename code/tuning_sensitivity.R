@@ -10,8 +10,9 @@
 #    - every meta-sample goes through the projection test under each setting of section 3: every
 #      J0 with every n_x, the referee's (J, n_x) (with the weights w_j = min{1, (1/2)^(j - J0)},
 #      J0 is the number of basis functions at full weight and J = 40 only truncates the sum), and,
-#      one at a time from the defaults of Remark 14, the truncation J, the grid width L and the
-#      shift;
+#      one at a time from the defaults of Remark 14, the truncation J, the grid width L, the
+#      shift, and the step s_n = sncoeff * n^(-1/3) of the bootstrap's numerical derivative
+#      (halved and doubled);
 #    - each test's run time is recorded (referee 5, comment 3(iv));
 #    - two tables instead of power curves.
 #
@@ -33,6 +34,8 @@
 #    kudrin_tests.R                            kudrin_tests()           T_inf, T_H, T_H^hybrid
 #    functions_all_weighted.R                  run_test_weight_fast()   projection test
 #                                              create_basis_stable(), compute_epsilons()
+#                                              (the version whose run_test_weight_fast() takes
+#                                              sncoeff, so that s_n can vary)
 #    kudrin_figures_engine.R                   draw_meta(), ekw_rejections(), run_cell(),
 #                                              start_cluster(), pilot_estimate(); its one_rep()
 #                                              and cell_key() are replaced in section 5
@@ -91,14 +94,17 @@ CFG <- list(
   
   # Projection test: run_test_weight_fast(). The defaults of Remark 14: J = 40, weights
   # w_j = min(1, (1/p)^(j - J0)) with J0 = 20 and p = 2, a grid of n_x = 3000 points on
-  # [-L, L] = [-6.5, 6.5] plus 0 and 9999, centered at 1.96 ...
-  proj_default   = list(J = 40, J0 = 20, p_weight = 2, L = 6.5, numgrid = 3000, shift = 1.96),
+  # [-L, L] = [-6.5, 6.5] plus 0 and 9999, centered at 1.96, and s_n = sncoeff * n^(-1/3) with
+  # sncoeff = 1 ...
+  proj_default   = list(J = 40, J0 = 20, p_weight = 2, L = 6.5, numgrid = 3000, shift = 1.96, sncoeff = 1),
   # ... every J0 with every n_x, the referee's (J, n_x) ...
   J0_values      = c(10, 20, 30),
   numgrid_values = c(1000, 3000, 10000),
-  # ... and these changes to the defaults, one at a time (L with n_x fixed, so delta changes too).
-  # Adding list(J = 30, J0 = 30) would add the unweighted test of the first submission.
-  other_settings = list(list(J = 30), list(J = 60), list(L = 5), list(L = 8), list(shift = 0)),
+  # ... and these changes to the defaults, one at a time (L with n_x fixed, so delta changes too;
+  # sncoeff = 0.5 and 2 halve and double s_n). Adding list(J = 30, J0 = 30) would add the
+  # unweighted test of the first submission.
+  other_settings = list(list(J = 30), list(J = 60), list(L = 5), list(L = 8), list(shift = 0),
+                        list(sncoeff = 0.5), list(sncoeff = 2)),
   proj_boots     = 100,
   proj_mode      = "full",                # "full": proj_boots bootstrap draws per meta-sample, as in
   # the paper; "warp": one draw per meta-sample and a pooled
@@ -142,6 +148,10 @@ source(ENGINE_FILE)
 stopifnot(exists("kudrin_draw"), exists("kudrin_tests"), exists("run_test_weight_fast"),
           exists("create_basis_stable"), exists("compute_epsilons"), exists("draw_meta"),
           exists("run_cell"), exists("start_cluster"), exists("pilot_estimate"))
+if (!"sncoeff" %in% names(formals(run_test_weight_fast))) {
+  stop("run_test_weight_fast() has no argument sncoeff: source the version of functions_all_weighted.R ",
+       "that lets s_n vary.")
+}
 dir.create(file.path(OUT_DIR, "cells"), recursive = TRUE, showWarnings = FALSE)
 
 if (CFG$run_selfchecks) {
@@ -232,7 +242,7 @@ check_pools <- function(pools) {
 
 ## ---- 3. Projection-test settings and their constants ---------------------------------------
 
-PAR <- c("J", "J0", "p_weight", "L", "numgrid", "shift")
+PAR <- c("J", "J0", "p_weight", "L", "numgrid", "shift", "sncoeff")
 
 fmt_int     <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
 fmt_int_tex <- function(x) gsub(",", "{,}", fmt_int(x), fixed = TRUE)
@@ -242,13 +252,15 @@ PAR_TEX <- list(J        = function(v) sprintf("$J = %s$", fmt_int_tex(v)),
                 p_weight = function(v) sprintf("$p = %s$", format(v)),
                 L        = function(v) sprintf("$L = %s$", format(v)),
                 numgrid  = function(v) sprintf("$n_x = %s$", fmt_int_tex(v)),
-                shift    = function(v) if (v == 0) "no shift" else sprintf("shift %s", format(v)))
+                shift    = function(v) if (v == 0) "no shift" else sprintf("shift %s", format(v)),
+                sncoeff  = function(v) if (v == 1) "$s_n = n^{-1/3}$" else sprintf("$s_n = %s\\,n^{-1/3}$", format(v)))
 PAR_TXT <- list(J        = function(v) paste0("J = ", fmt_int(v)),
                 J0       = function(v) paste0("J0 = ", fmt_int(v)),
                 p_weight = function(v) paste0("p = ", format(v)),
                 L        = function(v) paste0("L = ", format(v)),
                 numgrid  = function(v) paste0("n_x = ", fmt_int(v)),
-                shift    = function(v) if (v == 0) "no shift" else paste0("shift ", format(v)))
+                shift    = function(v) if (v == 0) "no shift" else paste0("shift ", format(v)),
+                sncoeff  = function(v) if (v == 1) "s_n = n^(-1/3)" else paste0("s_n = ", format(v), " n^(-1/3)"))
 
 # The settings of s that differ from the defaults, and those named in `show`
 setting_label <- function(s, fun, show = character(0)) {
@@ -257,6 +269,7 @@ setting_label <- function(s, fun, show = character(0)) {
   keys    <- PAR[PAR %in% show | changed]
   if (length(keys) == 0) return("Default")
   out <- paste(vapply(keys, function(k) fun[[k]](s[[k]]), ""), collapse = ", ")
+  if (keys[1] != "shift") return(out)                          # symbols such as n_x and s_n keep their case
   paste0(toupper(substr(out, 1, 1)), substr(out, 2, nchar(out)))
 }
 
@@ -278,7 +291,7 @@ make_settings <- function() {
   V <- V[!duplicated(V[, PAR]), , drop = FALSE]
   rownames(V) <- NULL
   stopifnot(all(V$J >= 1 & V$J == round(V$J)), all(V$J0 > 0), all(V$p_weight > 1), all(V$L > 0),
-            all(V$numgrid >= 2 & V$numgrid == round(V$numgrid)))
+            all(V$numgrid >= 2 & V$numgrid == round(V$numgrid)), all(V$sncoeff > 0))
   lab <- function(fun, show = character(0)) vapply(seq_len(nrow(V)), function(i) setting_label(V[i, ], fun, show), "")
   V$id           <- sprintf("proj%02d", seq_len(nrow(V)))
   V$grid         <- sprintf("L%s_nx%d", as.character(V$L), as.integer(V$numgrid))
@@ -390,7 +403,7 @@ one_rep <- function(r, cell) {
                                         L = V$L[i], numgrid = V$numgrid[i],
                                         boots = if (CFG$proj_mode == "warp") 1 else CFG$proj_boots,
                                         U = PROJ$U[[V$basis[i]]], epsilon_U_pre = PROJ$E[[V$grid[i]]],
-                                        p = V$p_weight[i], J0 = V$J0[i]),
+                                        p = V$p_weight[i], J0 = V$J0[i], sncoeff = V$sncoeff[i]),
                    error = function(e) NULL)
     secs <- proc.time()[["elapsed"]] - t0
     if (i == 1) rng1 <- get(".Random.seed", envir = globalenv())
@@ -435,7 +448,7 @@ settings_selfcheck <- function(cell) {
                              numcoeffs = V$J[1] + 1, sigma_Y = 1, shift = V$shift[1], L = V$L[1],
                              numgrid = V$numgrid[1], boots = if (CFG$proj_mode == "warp") 1 else CFG$proj_boots,
                              U = PROJ$U[[V$basis[1]]], epsilon_U_pre = PROJ$E[[V$grid[1]]],
-                             p = V$p_weight[1], J0 = V$J0[1])
+                             p = V$p_weight[1], J0 = V$J0[1], sncoeff = V$sncoeff[1])
   if (CFG$run_ekw) invisible(ekw_rejections(tstats))
   sb   <- get(".Random.seed", envir = globalenv())
   same <- c(statistic = identical(a[[paste0(V$id[1], "_resid")]], as.numeric(pr$resid)),
@@ -584,9 +597,9 @@ table_notes <- function(rows_note) {
             as.integer(CFG$K), as.integer(CFG$N), fmt_int_tex(CFG$n_pool)),
     sprintf(paste0("Projection test, defaults (Remark~14): $J = %d$, weights $w_j = \\min\\{1, (1/%s)^{j - J_0}\\}$ ",
                    "with $J_0 = %s$, a grid of $n_x = %s$ points on $[-L, L]$ with $L = %s$ plus 0 and 9999, ",
-                   "$s_n = n^{-1/3}$, centered at %s, %d bootstrap draws. "),
+                   "%s, centered at %s, %d bootstrap draws. "),
             as.integer(d$J), format(d$p_weight), format(d$J0), fmt_int_tex(d$numgrid), format(d$L),
-            format(d$shift), as.integer(CFG$proj_boots)),
+            PAR_TEX$sncoeff(d$sncoeff), format(d$shift), as.integer(CFG$proj_boots)),
     rows_note, " ",
     "$10^3 E$: the grid error $E(L, \\delta)$ of Lemma~7, $\\delta = 2L/(n_x - 1)$, times 1,000; the critical ",
     "value includes $\\sqrt{n}\\,E$. ",
@@ -695,7 +708,8 @@ write_tables <- function(res, show = FALSE) {
       label   = "tab:tuning_other",
       notes   = table_notes(paste0("Rows: the defaults, and the defaults with the settings named changed ($L$ with ",
                                    "$n_x$ fixed, so $\\delta$ changes too; no shift: the $t$-statistics are not ",
-                                   "centered at 1.96, Remark~13)", if (CFG$run_kudrin) ", and Kudrin's tests" else "",
+                                   "centered at 1.96, Remark~13; $s_n$: the step of the bootstrap's numerical ",
+                                   "derivative)", if (CFG$run_kudrin) ", and Kudrin's tests" else "",
                                    ".")))
   )
   for (nm in names(specs)) {

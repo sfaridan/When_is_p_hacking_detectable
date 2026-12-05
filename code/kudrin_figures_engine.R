@@ -99,10 +99,15 @@ one_rep <- function(r, cell) {
                    error = function(e) NULL)
     out[hyb_name(f)] <- if (is.null(k2)) NA_real_ else as.numeric(k2$pval[["T_H_hybrid"]] <= CFG$alpha)
   }
+  
+  if(is.null(CFG$sncoeff)){
+    CFG$sncoeff = 1
+  }
 
   if (CFG$run_projection) {
     pr <- tryCatch(run_test_weight_fast(data.frame(t = tstats, title = as.character(seq_along(tstats))),
                                         numcoeffs = CFG$num_coeffs, sigma_Y = 1, shift = CFG$shift,
+                                        sncoeff=CFG$sncoeff,
                                         L = CFG$L, numgrid = CFG$numgrid,
                                         boots = if (CFG$proj_mode == "warp") 1 else CFG$proj_boots,
                                         U = PROJ$U, epsilon_U_pre = PROJ$epsilon_U_pre,

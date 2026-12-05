@@ -74,7 +74,7 @@ make_worker <- function(Asum, Rg, coeffs_orig, coeffs_w, p_hat_w, w, n, sn,
 }
 
 
-run_test_weight_fast <- function(data, numcoeffs, sigma_Y = 1, shift = 1.96,
+run_test_weight_fast <- function(data, numcoeffs, sigma_Y = 1, shift = 1.96, sncoeff=1,
                                  L = 6.5, numgrid = 3000, boots = 150, verbose = FALSE,
                                  U = NULL, solver = NULL, solver_boot = NULL, epsilon_U_pre = NULL,
                                  p = 2, J0 = 20, cl = NULL, M = 1e5) {
@@ -121,7 +121,7 @@ run_test_weight_fast <- function(data, numcoeffs, sigma_Y = 1, shift = 1.96,
   
   # Draw all article samples first, in the same order as run_test(), then evaluate them
   draws  <- lapply(seq_len(boots), function(b) sample.int(m, size = m, replace = TRUE))
-  sn     <- n^(-1/3)
+  sn     <- n^(-1/3)*sncoeff
   worker <- make_worker(Asum, Rg, coeffs_orig, coeffs_w, p_hat_w, w, n, sn,
                         orig_resid, A_aug, Uw, M, project_simplex_nnls)
   if (is.null(cl)) {

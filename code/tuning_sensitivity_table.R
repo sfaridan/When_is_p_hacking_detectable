@@ -14,7 +14,8 @@
 #  Size and power sit side by side when their columns fit across the page (MAX_RATE_COLS);
 #  otherwise each gets a panel, one above the other. The notes are written from the run's own
 #  settings (the CFG saved with the results), so they describe what was run. If the run has not
-#  finished, the table shows the values of S done so far, with a warning.
+#  finished, the table shows the values of S done so far, with a warning. Settings may change
+#  s_n = sncoeff * n^(-1/3); results of runs from before s_n could vary are read as sncoeff = 1.
 #
 #  Uses only base R.
 ################################################################################
@@ -33,6 +34,15 @@ LABEL         <- "tab:tuning_sensitivity"
 CAPTION       <- "Sensitivity of the projection test to its tuning parameters"
 MAX_RATE_COLS <- 9                            # most rate columns side by side; beyond, a panel each
 
+# Labels and bibliography keys of the paper that the notes cite through \ref, \citet and \citeauthor
+REF  <- c(defaults = "rem:defaults",                 # remark listing the defaults: add \label{rem:defaults} to it
+          grid     = "lem:max_grid_approx_error",    # lemma bounding the grid error E(L, delta)
+          sym      = "rem:symmetrization",           # remark on symmetrizing the t-statistics
+          shift    = "rem:shifting",                 # remark on shifting them by 1.96
+          fig2     = "fig:reproduction_kudrin2",     # replication of Kudrin's Fig. 2
+          fig3     = "fig:reproduction_kudrin3")     # replication of Kudrin's Fig. 3
+CITE <- c(kudrin = "kudrinjmp24", ekw = "Elliott")
+
 
 ## ---- 1. Results of tuning_sensitivity_kudrin.R ---------------------------------------------
 
@@ -47,9 +57,12 @@ CFG <- RUN$CFG          # the run's settings, from which the notes are written
 TIME_FILE <- file.path(RUN_DIR, "timing.csv")
 TIMING    <- if (file.exists(TIME_FILE)) read.csv(TIME_FILE, stringsAsFactors = FALSE) else NULL
 
-PAR <- c("J", "J0", "p_weight", "L", "numgrid", "shift")
+PAR <- c("J", "J0", "p_weight", "L", "numgrid", "shift", "sncoeff")
 stopifnot(all(c("S", "row", "panel", "tau", "reps", "test", "rate", "failed") %in% names(RES)),
-          all(c("id", "group", "E", PAR) %in% names(V)), !is.null(CFG$proj_default))
+          all(c("id", "group", "E", setdiff(PAR, "sncoeff")) %in% names(V)), !is.null(CFG$proj_default))
+# Runs from before s_n could vary have no sncoeff: their s_n is n^(-1/3)
+if (!"sncoeff" %in% names(V)) V$sncoeff <- 1
+if (is.null(CFG$proj_default$sncoeff)) CFG$proj_default$sncoeff <- 1
 if (!is.null(TIMING)) stopifnot(all(c("S", "test", "secs") %in% names(TIMING)))
 
 S_VALUES <- sort(unique(RES$S))
@@ -74,13 +87,15 @@ PAR_TEX <- list(J        = function(v) sprintf("$J = %s$", fmt_int_tex(v)),
                 p_weight = function(v) sprintf("$p = %s$", fmt_num(v)),
                 L        = function(v) sprintf("$L = %s$", fmt_num(v)),
                 numgrid  = function(v) sprintf("$n_x = %s$", fmt_int_tex(v)),
-                shift    = function(v) if (v == 0) "no shift" else sprintf("shift %s", fmt_num(v)))
+                shift    = function(v) if (v == 0) "no shift" else sprintf("shift %s", fmt_num(v)),
+                sncoeff  = function(v) if (v == 1) "$s_n = n^{-1/3}$" else sprintf("$s_n = %s\\,n^{-1/3}$", fmt_num(v)))
 PAR_TXT <- list(J        = function(v) paste0("J = ", fmt_int(v)),
                 J0       = function(v) paste0("J0 = ", fmt_int(v)),
                 p_weight = function(v) paste0("p = ", fmt_num(v)),
                 L        = function(v) paste0("L = ", fmt_num(v)),
                 numgrid  = function(v) paste0("n_x = ", fmt_int(v)),
-                shift    = function(v) if (v == 0) "no shift" else paste0("shift ", fmt_num(v)))
+                shift    = function(v) if (v == 0) "no shift" else paste0("shift ", fmt_num(v)),
+                sncoeff  = function(v) if (v == 1) "s_n = n^(-1/3)" else paste0("s_n = ", fmt_num(v), " n^(-1/3)"))
 
 # The settings of s that differ from the defaults, and those named in `show`
 setting_label <- function(s, fun, show = character(0)) {
@@ -89,14 +104,14 @@ setting_label <- function(s, fun, show = character(0)) {
   keys    <- PAR[PAR %in% show | changed]
   if (length(keys) == 0) return("Default")
   out <- paste(vapply(keys, function(k) fun[[k]](s[[k]]), ""), collapse = ", ")
-  if (keys[1] != "shift") return(out)                          # symbols such as n_x keep their case
+  if (keys[1] != "shift") return(out)                          # symbols such as n_x and s_n keep their case
   paste0(toupper(substr(out, 1, 1)), substr(out, 2, nchar(out)))
 }
 labels_of <- function(W, fun, show = character(0)) {
   vapply(seq_len(nrow(W)), function(i) setting_label(W[i, ], fun, show), "")
 }
 
-EFFECT_TEX <- c(h1 = "$h = 1$", h2 = "$h = 2$", hPi = "$h \\sim \\hat{\\Pi}$")
+EFFECT_TEX <- c(h1 = "$H = 1$", h2 = "$H = 2$", hPi = "$H \\sim \\widehat{\\Pi}$")
 BENCH_TEX  <- c(T_inf = "Kudrin's $T_\\infty$", T_H = "Kudrin's $T_H$", T_H_hybrid = "Kudrin's $T_H^{\\mathrm{hybrid}}$",
                 EKW_max = "Max of the EKW tests")
 BENCH_TXT  <- c(T_inf = "Kudrin T_inf", T_H = "Kudrin T_H", T_H_hybrid = "Kudrin T_H^hybrid", EKW_max = "Max of EKW tests")
@@ -188,21 +203,22 @@ table_notes <- function() {
   R    <- min(RES$reps)
   a    <- CFG$alpha
   half <- qnorm(0.975) * sqrt(a * (1 - a) / R)
-  eff  <- c(h1 = "$h = 1$", h2 = "$h = 2$",
-            hPi = sprintf("$h \\sim \\hat{\\Pi}$ (gamma; shape %s, %s %s)", fmt_num(CFG$gamma_shape),
+  eff  <- c(h1 = "$H = 1$", h2 = "$H = 2$",
+            hPi = sprintf("$H \\sim \\widehat{\\Pi}$ (gamma; shape %s, %s %s)", fmt_num(CFG$gamma_shape),
                           if (identical(CFG$gamma_param, "rate")) "rate" else "scale", fmt_num(CFG$gamma_second)))[EFFECTS]
   
+  designs <- sprintf("Designs of \\citet[Figs.~2--3]{%s}, as in Figures~\\ref{%s} and~\\ref{%s}", CITE[["kudrin"]],
+                     REF[["fig2"]], REF[["fig3"]])
   dgp <- if (identical(CFG$dgp, "asymptotic")) {
-    sprintf(paste0("Designs of Kudrin (2025, Figs.~2--3; Figures~6--7 here) in their large-$N$ limit: the $t$-statistics ",
-                   "of the $2^K$ specifications with subsets of $K = %d$ controls ($\\gamma_k \\sim U[-%s, %s]$) are exactly ",
-                   "normal given $h$, with %s. "),
-            as.integer(CFG$K), fmt_num(CFG$gamma_max), fmt_num(CFG$gamma_max), join_or(eff))
+    sprintf(paste0("%s, in their large-$N$ limit: the $t$-statistics of the $2^K$ specifications with subsets of $K = %d$ ",
+                   "controls ($\\gamma_k \\sim U[-%s, %s]$) are exactly normal given $H$, with %s. "),
+            designs, as.integer(CFG$K), fmt_num(CFG$gamma_max), fmt_num(CFG$gamma_max), join_or(eff))
   } else {
-    sprintf(paste0("Designs of Kudrin (2025, Figs.~2--3; Figures~6--7 here): $N = %d$ observations of ",
-                   "$Y_i = h X_i/\\sqrt{N} + u_i$ regressed by OLS on $X_i$ and each subset of $K = %d$ controls ",
+    sprintf(paste0("%s: $N = %d$ observations of ",
+                   "$Y_i = H X_i/\\sqrt{N} + u_i$ regressed by OLS on $X_i$ and each subset of $K = %d$ controls ",
                    "$W_{ki} = \\gamma_k X_i + (1 - \\gamma_k^2)^{1/2} e_{ki}$, with $X_i, u_i, e_{ki}$ i.i.d.\\ $N(0, 1)$, ",
                    "$\\gamma_k \\sim U[-%s, %s]$, and %s. "),
-            as.integer(CFG$N), as.integer(CFG$K), fmt_num(CFG$gamma_max), fmt_num(CFG$gamma_max), join_or(eff))
+            designs, as.integer(CFG$N), as.integer(CFG$K), fmt_num(CFG$gamma_max), fmt_num(CFG$gamma_max), join_or(eff))
   }
   
   what <- c(threshold = sprintf(paste0("the specification chosen by thresholding (all controls if significant at %s\\%%, ",
@@ -219,7 +235,8 @@ table_notes <- function() {
               sprintf(" for a random share $\\tau = %s$ of the studies, and of the one with all controls for the rest",
                       fmt_num(bl$tau)))
   }, "")
-  meta <- sprintf(paste0("A meta-sample draws $n$ studies with replacement from %s simulated for its $h$ and keeps one ",
+  meta <- sprintf(paste0("A meta-sample draws $n$ studies with replacement from the %s simulated for its distribution of ",
+                         "$H$ and keeps one ",
                          "$t$-statistic per study (each study its own cluster): %s. "),
                   fmt_int_tex(CFG$n_pool), paste(kept, collapse = "; "))
   
@@ -228,14 +245,16 @@ table_notes <- function() {
     sprintf("%s/%s", fmt_num(two_L), format(d$numgrid - 1, scientific = FALSE))
   } else sprintf("%.5f", two_L / (d$numgrid - 1))
   centre <- if (d$shift == 0) "symmetrized" else sprintf("symmetrized and centered at %s", fmt_num(d$shift))
-  proj <- sprintf(paste0("Projection test defaults (Remark~14): $w_j = \\min\\{1, (1/%s)^{j - J_0}\\}$, $J_0 = %s$, $J = %s$; ",
-                         "$n_x = %s$ grid points on $[-L, L]$, $L = %s$ ($\\delta = %s$), plus 0 and 9999; $s_n = n^{-1/3}$; ",
-                         "$t$-statistics %s; %s bootstrap draws. "),
-                  fmt_num(d$p_weight), fmt_num(d$J0), fmt_num(d$J), fmt_int_tex(d$numgrid), fmt_num(d$L), delta, centre,
+  proj <- sprintf(paste0("Projection test defaults (Remark~\\ref{%s}): $w_j = \\min\\{1, (1/%s)^{j - J_0}\\}$, ",
+                         "$J_0 = %s$, $J = %s$; $n_x = %s$ grid points on $[-L, L]$, $L = %s$ ($\\delta = %s$), plus 0 and ",
+                         "9999; %s; $t$-statistics %s (Remarks~\\ref{%s} and~\\ref{%s}); %s bootstrap draws. "),
+                  REF[["defaults"]], fmt_num(d$p_weight), fmt_num(d$J0), fmt_num(d$J), fmt_int_tex(d$numgrid),
+                  fmt_num(d$L), delta, PAR_TEX$sncoeff(d$sncoeff), centre, REF[["sym"]], REF[["shift"]],
                   fmt_int_tex(CFG$proj_boots))
   
   why <- c(if (any(OTHER$L != d$L)) "$L$ with $n_x$ fixed",
            if (any(OTHER$shift == 0)) "no shift: not centered",
+           if (any(OTHER$sncoeff != d$sncoeff)) "$s_n$: the step of the bootstrap's numerical derivative",
            if (any(OTHER$J != d$J & OTHER$J0 != d$J0)) {
              k <- which(OTHER$J != d$J & OTHER$J0 != d$J0)[1]
              sprintf("$J = %s$, $J_0 = %s$ checks the truncation at $J = %s$ for $J_0 = %s$",
@@ -254,7 +273,8 @@ table_notes <- function() {
   rows <- paste0("Rows: the first uses the defaults", if (length(parts) > 0) paste0("; ", paste(parts, collapse = "; ")) else "",
                  ". ")
   
-  e_note <- "$10^3 E$: Lemma~7's grid error $E(L, \\delta)$ times 1,000; the critical value includes $\\sqrt{n}\\,E$. "
+  e_note <- sprintf(paste0("$10^3\\mathcal{E}$: the grid error $\\mathcal{E}(L, \\delta)$ of Lemma~\\ref{%s}, times 1,000; ",
+                           "the critical value includes $\\sqrt{n}\\,\\mathcal{E}$. "), REF[["grid"]])
   spread <- secs_spread()
   s_note <- if (SHOW_SECS) {
     sprintf(paste0("Sec.: seconds per meta-sample on one core, nothing else running: the median over %d meta-samples ",
@@ -263,15 +283,17 @@ table_notes <- function() {
             if (is.finite(spread)) sprintf(" (at most %d\\%% apart)", as.integer(ceiling(spread))) else "")
   } else ""
   ab_note <- if (SIDE) "" else if (SHOW_SECS) {
-    "$10^3 E$ and Sec. depend only on the setting and are shown in panel A. "
-  } else "$10^3 E$ depends only on the setting and is shown in panel A. "
+    "$10^3\\mathcal{E}$ and Sec. depend only on the setting and are shown in panel A. "
+  } else "$10^3\\mathcal{E}$ depends only on the setting and is shown in panel A. "
   bench <- paste0(
     if (any(BENCH %in% c("T_inf", "T_H", "T_H_hybrid"))) {
-      sprintf(paste0("Kudrin's tests at their defaults ($T_\\infty$ with %d bootstrap draws; sinc kernel, $\\kappa = 3$) ",
-                     "share one time, as one call computes all three. "), as.integer(CFG$kudrin_boots))
+      sprintf(paste0("\\citeauthor{%s}'s tests at their defaults ($T_\\infty$ with %d bootstrap draws; sinc kernel, ",
+                     "$\\kappa = 3$) share one time, as one call computes all three. "),
+              CITE[["kudrin"]], as.integer(CFG$kudrin_boots))
     } else "",
     if ("EKW_max" %in% BENCH) {
-      "Max of the EKW tests: the largest rejection rate of the seven tests of Elliott et al.\\ (2022), not a test. "
+      sprintf("Max of the EKW tests: the largest rejection rate of the seven tests of \\citet{%s}, not a test. ",
+              CITE[["ekw"]])
     } else "")
   mc <- sprintf(paste0("All settings share the meta-samples and bootstrap resamples. Monte Carlo standard errors are at ",
                        "most %.3f (%.3f at %s\\%%). "), 0.5 / sqrt(R), sqrt(a * (1 - a) / R), fmt_num(100 * a))
@@ -305,7 +327,7 @@ write_table_tex <- function(file) {
   nE   <- length(EFFECTS)
   nS   <- length(S_VALUES)
   nB   <- length(PANELS[[1]])                       # blocks side by side: all of them, or one per panel
-  last <- c("$10^3 E$", if (SHOW_SECS) "Sec.")
+  last <- c("$10^3\\mathcal{E}$", if (SHOW_SECS) "Sec.")
   nc   <- 1 + nB * nS * nE + length(last)
   head <- character(0)
   if (nB > 1) {                                     # size and power over their columns
