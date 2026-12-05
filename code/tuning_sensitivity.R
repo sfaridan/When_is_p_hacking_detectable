@@ -69,12 +69,12 @@ E_FILE    <- file.path(OUT_DIR, "grid_error_E.rds")           # E(L, delta) by g
 QUICK <- FALSE   # TRUE: small run that checks the pipeline; FALSE: the settings below
 
 CFG <- list(
-  S_values       = c(2000, 5000, 8000),   # t-statistics per meta-sample (referee 5, 3(iii)). With 5000
+  S_values       = c(1000, 5000, 8000),   # t-statistics per meta-sample (referee 5, 3(iii)). With 5000
   # second, its cells get the reproduction's Fig. 3 seeds
   taus           = c(0, 0.5),               # 0: size (every study honest); 1: every study p-hacks
   reps           = 1000,                  # Monte Carlo repetitions per cell, as in Kudrin's figures
   rows           = c("minimum"), #c("threshold", "minimum"),   # p-hacking methods: his top and bottom rows
-  panels         = c("hPi"), #c("h1", "h2", "hPi"),  # h = 1, h = 2, h ~ Pi_hat
+  panels         = c("h1", "hPi"),  # h = 1, h = 2, h ~ Pi_hat
   alpha          = 0.05,                  # test level, and the significance threshold of the search
   
   # DGP, passed to kudrin_draw(): the reproduction's, so the pools hold the same studies
