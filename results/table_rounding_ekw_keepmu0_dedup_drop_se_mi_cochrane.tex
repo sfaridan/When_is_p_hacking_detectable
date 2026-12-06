@@ -6,54 +6,56 @@
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \begin{tabular}{lccccccccccc}
 \toprule
- & \multicolumn{2}{c}{Projection test} & \multicolumn{2}{c}{Kudrin (2025)} & \multicolumn{6}{c}{EKW} & \multicolumn{1}{c}{$p$-curve} \\
+ & \multicolumn{2}{c}{Projection test} & \multicolumn{2}{c}{\cite{kudrinjmp24}} & \multicolumn{6}{c}{\cite{Elliott}} & \multicolumn{1}{c}{$p$-curve} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-11} \cmidrule(lr){12-12}
 Treatment & $p$ & $10^3\widehat{B}$ & $T_\infty$ & $T_H$ & Disc. & Binom. & CS1 & CS2B & LCM & Fisher & Stouffer \\
 \midrule
 \multicolumn{12}{l}{\textit{RCT}: 6,480 $t$-statistics in 141 articles; rounding allowance $<0.1$} \\
-None & \textbf{.00} &  & \textbf{.02} & \textbf{.00}$^{\dagger}$ & .07 & \textbf{.05} & .44 & .42 & .81 & 1.00 & 1.00 \\
-Unif. & \textbf{.01} &  & \textbf{.01} & \textbf{.00}$^{\dagger}$ & .81 & .94 & .47 & .20 & 1.00 & 1.00 & 1.00 \\
-$s_{\min}$ & \textbf{.01} & 1.4 & \textbf{.03} & \textbf{.00}$^{\dagger}$ & .94 & .17 & .96 & .89 & .91 & 1.00 & 1.00 \\
-$s_{\min}$+noise & \textbf{.01} & 1.4 & \textbf{.04} & \textbf{.01}$^{\dagger}$ & .42 & .98 & .77 & .76 & 1.00 & 1.00 & 1.00 \\
+None & \textbf{.005} &  & \textbf{.021} & \textbf{.001}$^{\dagger}$ & .072 & \textbf{.046} & .441 & .420 & .813 & 1.000 & 1.000 \\
+Unif. & \textbf{.006} &  & \textbf{.017} & \textbf{.006}$^{\dagger}$ & .555 & .895 & .540 & .410 & 1.000 & 1.000 & 1.000 \\
+$s_{\min}$ & \textbf{.010} & 1.4 & \textbf{.034} & \textbf{.003}$^{\dagger}$ & .944 & .166 & .958 & .888 & .910 & 1.000 & 1.000 \\
+$s_{\min}$+noise & \textbf{.009} & 1.4 & \textbf{.032} & \textbf{.015}$^{\dagger}$ & .366 & .951 & .500 & .576 & 1.000 & 1.000 & 1.000 \\
 \addlinespace
 \multicolumn{12}{l}{\textit{IV}: 4,486 $t$-statistics in 263 articles; rounding allowance $<0.1$} \\
-None & \textbf{.00} &  & \textbf{.00} & \textbf{.01}$^{\dagger}$ & .94 & .60 & .58 & .06 & 1.00 & 1.00 & 1.00 \\
-Unif. & \textbf{.00} &  & \textbf{.01} & \textbf{.04}$^{\dagger}$ & .71 & .84 & .59 & .45 & 1.00 & 1.00 & 1.00 \\
-$s_{\min}$ & \textbf{.00} & 3.6 & \textbf{.03} & .11$^{\dagger}$ & .18 & .26 & .76 & .59 & 1.00 & 1.00 & 1.00 \\
-$s_{\min}$+noise & \textbf{.00} & 3.6 & \textbf{.02} & .07$^{\dagger}$ & .43 & .78 & .75 & .84 & 1.00 & 1.00 & 1.00 \\
+None & \textbf{.001} &  & \textbf{.000} & \textbf{.015}$^{\dagger}$ & .943 & .595 & .580 & .057 & 1.000 & 1.000 & 1.000 \\
+Unif. & \textbf{.002} &  & \textbf{.013} & \textbf{.041}$^{\dagger}$ & .624 & .832 & .551 & .404 & 1.000 & 1.000 & 1.000 \\
+$s_{\min}$ & \textbf{.001} & 3.6 & \textbf{.032} & .109$^{\dagger}$ & .182 & .264 & .756 & .590 & 1.000 & 1.000 & 1.000 \\
+$s_{\min}$+noise & \textbf{.001} & 3.5 & \textbf{.023} & .057$^{\dagger}$ & .493 & .733 & .843 & .814 & 1.000 & 1.000 & 1.000 \\
 \addlinespace
 \multicolumn{12}{l}{\textit{DID}: 4,730 $t$-statistics in 218 articles; rounding allowance $<0.1$} \\
-None & \textbf{.02} &  & \textbf{.02} & \textbf{.00}$^{\dagger}$ & \textbf{.04} & .11 & .89 & \textbf{.04} & .51 & 1.00 & 1.00 \\
-Unif. & \textbf{.02} &  & .06 & \textbf{.03}$^{\dagger}$ & .52 & .92 & .65 & .44 & 1.00 & 1.00 & 1.00 \\
-$s_{\min}$ & \textbf{.02} & 1.3 & .05 & \textbf{.01}$^{\dagger}$ & \textbf{.01} & .13 & .28 & \textbf{.03} & .98 & 1.00 & 1.00 \\
-$s_{\min}$+noise & \textbf{.02} & 1.3 & .10 & .08$^{\dagger}$ & .43 & .96 & .55 & .33 & 1.00 & 1.00 & 1.00 \\
+None & \textbf{.017} &  & \textbf{.019} & \textbf{.004}$^{\dagger}$ & \textbf{.041} & .107 & .887 & \textbf{.040} & .511 & 1.000 & 1.000 \\
+Unif. & \textbf{.021} &  & \textbf{.049} & .054$^{\dagger}$ & .501 & .954 & .627 & .425 & 1.000 & 1.000 & 1.000 \\
+$s_{\min}$ & \textbf{.019} & 1.3 & .050 & \textbf{.008}$^{\dagger}$ & \textbf{.015} & .134 & .277 & \textbf{.027} & .977 & 1.000 & 1.000 \\
+$s_{\min}$+noise & \textbf{.020} & 1.3 & .078 & .055$^{\dagger}$ & .371 & .942 & .645 & .297 & 1.000 & 1.000 & 1.000 \\
 \addlinespace
 \multicolumn{12}{l}{\textit{RDD}: 2,696 $t$-statistics in 80 articles; rounding allowance $<0.1$} \\
-None & \textbf{.04} &  & .12 & \textbf{.02}$^{\dagger}$ & \textbf{.04} & \textbf{.02} & .85 & .62 & 1.00 & 1.00 & 1.00 \\
-Unif. & \textbf{.05} &  & .41 & .11$^{\dagger}$ & .51 & .70 & .79 & .52 & 1.00 & 1.00 & 1.00 \\
-$s_{\min}$ & \textbf{.02} & 1.1 & .32 & \textbf{.01}$^{\dagger}$ & .75 & .50 & .90 & .60 & 1.00 & 1.00 & 1.00 \\
-$s_{\min}$+noise & \textbf{.02} & 1.1 & .31 & .11$^{\dagger}$ & .71 & .97 & .60 & .59 & 1.00 & 1.00 & 1.00 \\
+None & \textbf{.038} &  & .115 & \textbf{.017}$^{\dagger}$ & \textbf{.044} & \textbf{.022} & .850 & .623 & .997 & 1.000 & 1.000 \\
+Unif. & \textbf{.040} &  & .361 & .085$^{\dagger}$ & .523 & .801 & .722 & .635 & 1.000 & 1.000 & 1.000 \\
+$s_{\min}$ & \textbf{.021} & 1.1 & .316 & \textbf{.012}$^{\dagger}$ & .746 & .500 & .898 & .605 & 1.000 & 1.000 & 1.000 \\
+$s_{\min}$+noise & \textbf{.022} & 1.1 & .283 & .051$^{\dagger}$ & .563 & .938 & .722 & .559 & 1.000 & 1.000 & 1.000 \\
 \midrule
 \multicolumn{12}{l}{\textit{Cochrane, all trials}: 17,680 outcomes in 5,310 trials; rounding allowance $<0.1$} \\
-None & .99 &  & \textbf{.00} & .90$^{\dagger}$ & .60 & .67 & .28 & .32 & 1.00 & 1.00 & 1.00 \\
-Unif. & .99 &  & \textbf{.04} & .66$^{\dagger}$ & .49 & .76 & .50 & .51 & 1.00 & 1.00 & 1.00 \\
-$s_{\min}$ & .99 & 0 & \textbf{.00} & .77$^{\dagger}$ & .53 & .67 & .22 & .37 & 1.00 & 1.00 & 1.00 \\
-$s_{\min}$+noise & .99 & 0 & \textbf{.04} & .69$^{\dagger}$ & .53 & .73 & .51 & .51 & 1.00 & 1.00 & 1.00 \\
+None & .991 &  & \textbf{.000} & .903$^{\dagger}$ & .597 & .672 & .276 & .315 & 1.000 & 1.000 & 1.000 \\
+Unif. & .989 &  & \textbf{.038} & .664$^{\dagger}$ & .494 & .761 & .502 & .513 & 1.000 & 1.000 & 1.000 \\
+$s_{\min}$ & .993 & 0 & \textbf{.000} & .768$^{\dagger}$ & .533 & .671 & .218 & .370 & 1.000 & 1.000 & 1.000 \\
+$s_{\min}$+noise & .990 & 0 & \textbf{.037} & .685$^{\dagger}$ & .530 & .732 & .509 & .511 & 1.000 & 1.000 & 1.000 \\
 \bottomrule
 \end{tabular}}
 
 \medskip
 \begin{minipage}{\linewidth}
 \footnotesize
-\textit{Notes:} $p$-values. Brodeur et al.\ (2020): $t$-statistics by research design. Cochrane: $z$-statistics of continuous efficacy outcomes of randomized trials with at least 100 participants.
-Rows: \textit{None}, printed statistics; \textit{Unif.}, every printed number drawn uniformly within its rounding interval; $s_{\min}$, the smallest standard error consistent with the printed numbers (Section 5.2); $s_{\min}$+noise, the same plus uniform noise at the estimate's last digit. \textit{Unif.} and $s_{\min}$+noise average over 5 draws (Cochrane: 200).
-Statistics with $\kappa>0.5$ are left out (Section 5.2).
-Projection test: $J_0=20$, $J=40$, centered at 1.96. $10^3\widehat{B}$: a lower 95\% confidence bound on the distance to the nearest honest $t$-curve; the rounding allowance (first line of each block), $0.13\,\overline{\kappa^6}$, bounds what rounding can create (Propositions 3 and 4).
-$T_\infty$, $T_H$: Kudrin (2025); $^\dagger$: his hybrid test gives the same $p$-value.
-EKW, as in Elliott et al.\ (2022): density discontinuity at .05; binomial on $[.04,.05]$; on $(0,.15]$, Cox--Shi monotonicity (CS1) and 2-monotonicity with bounds (CS2B), and LCM and Fisher tests of a concave CDF.
-Stouffer: the $p$-curve test for left skew of Simonsohn et al.\ (2014).
+\textit{Notes:} $p$-values. \cite{bb}: $t$-statistics by research design. Cochrane: $z$-statistics of continuous efficacy outcomes of randomized trials with at least 100 participants.
+Rows: \textit{None}, printed statistics; \textit{Unif.}, every printed number drawn uniformly within its rounding interval; $s_{\min}$, the smallest standard error consistent with the printed numbers (Section~\ref{sec:der_procedure}); $s_{\min}$+noise, the same plus uniform noise at the estimate's last digit. \textit{Unif.} and $s_{\min}$+noise average over 200 draws (for comparability with the no-noise $p$-values).
+Statistics with $\kappa>0.5$ are left out (Section~\ref{sec:der_procedure}).
+Projection test: $J_0=20$, $J=40$, centered at 1.96. $10^3\widehat{B}$: a lower 95\% confidence bound on the distance to the nearest honest $t$-curve; the rounding allowance (first line of each block, in the same $10^3$ units), $0.13\,\overline{\kappa^6}$, bounds what rounding can create (Propositions~\ref{prop:rounding} and~\ref{prop:ratio}).
+$T_\infty$, $T_H$: \cite{kudrinjmp24}; $^\dagger$: his hybrid test gives the same $p$-value.
+EKW, as in \cite{Elliott}: density discontinuity at .05; binomial on $[.04,.05]$; on $(0,.15]$, Cox--Shi monotonicity (CS1) and 2-monotonicity with bounds (CS2B), and LCM (Least Concave Majorant) and Fisher tests of a concave CDF.
+Stouffer: the $p$-curve test for left skew of \cite{Simonsohn}.
 The projection test, $T_\infty$, $T_H$, CS1 and CS2B cluster by article or trial; the others do not.
 Bold: $p<.05$; in the $s_{\min}$ rows, the projection test only when $\widehat{B}$ exceeds the allowance.
 Projection tests with $J_0=30$ and without the shift: Table~\ref{tab:rounding_appendix_keepmu0_dedup_drop_se_mi_cochrane}.
+The projection test uses 1,000 bootstrap repetitions.
+Run time per design of \cite{bb}, on one core: 7.6 s for the projection test, 0.8 s for Kudrin's tests, 2.5 s for the EKW tests.
 \end{minipage}
 \end{table}

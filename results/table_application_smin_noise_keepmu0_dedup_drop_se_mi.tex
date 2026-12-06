@@ -8,10 +8,10 @@
 \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-14} \cmidrule(lr){15-18}
  & $n$ & Articles & $p$ & $\widehat{B}$ & $p$ & $\widehat{B}$ & LCM & Fisher & Disc. & Binomial & CS1 & CS2B & Min & $T_\infty$ & $T_H$ & $T_H^{\mathrm{hybrid}}$ & Min \\
 \midrule
-RCT & 6480 & 141 & .01 & .0014 & .00 & .0021 & 1.00 & 1.00 & .42 & .98 & .77 & .76 & .42 & .04 & .01 & .01$^{\dagger}$ & .01 \\
-IV & 4486 & 263 & .00 & .0036 & .00 & .0037 & 1.00 & 1.00 & .43 & .78 & .75 & .84 & .43 & .02 & .07 & .07$^{\dagger}$ & .02 \\
-DID & 4730 & 218 & .02 & .0013 & .02 & .0007 & 1.00 & 1.00 & .43 & .96 & .55 & .33 & .33 & .10 & .08 & .08$^{\dagger}$ & .08 \\
-RDD & 2696 & 80 & .02 & .0011 & .02 & .0014 & 1.00 & 1.00 & .71 & .97 & .60 & .59 & .59 & .31 & .11 & .11$^{\dagger}$ & .11 \\
+RCT & 6480 & 141 & .01 & .0014 & .00 & .0022 & 1.00 & 1.00 & .37 & .95 & .50 & .58 & .37 & .03 & .01 & .01$^{\dagger}$ & .01 \\
+IV & 4486 & 263 & .00 & .0035 & .00 & .0037 & 1.00 & 1.00 & .49 & .73 & .84 & .81 & .49 & .02 & .06 & .06$^{\dagger}$ & .02 \\
+DID & 4730 & 218 & .02 & .0013 & .02 & .0007 & 1.00 & 1.00 & .37 & .94 & .64 & .30 & .30 & .08 & .06 & .06$^{\dagger}$ & .06 \\
+RDD & 2696 & 80 & .02 & .0011 & .02 & .0013 & 1.00 & 1.00 & .56 & .94 & .72 & .56 & .56 & .28 & .05 & .05$^{\dagger}$ & .05 \\
 \bottomrule
 \end{tabular}}
 
@@ -20,7 +20,7 @@ RDD & 2696 & 80 & .02 & .0011 & .02 & .0014 & 1.00 & 1.00 & .71 & .97 & .60 & .5
 Results for the Brodeur et al. (2020) data. We drop tests whose reported coefficient is missing; unlike Kudrin (2025), we keep those reported as zero.
 De-rounding: smallest consistent standard error with uniform noise (Section 5.2). Each coefficient, plus uniform noise at its last digit, is divided by the smallest standard error consistent with the reported one, and a reported $t$-statistic gets uniform noise at its last digit.
 The sample is the same for every de-rounding choice: we also drop $t$-statistics whose standard error is reported as zero or whose coefficient's rounding unit exceeds 0.5 times the smallest standard error consistent with the reported one.
-All $p$-values and breakdown statistics are averages over 5 independent de-roundings.
+All $p$-values and breakdown statistics are averages over 200 independent de-roundings.
 Columns headed $J_0$ report $p$-values and breakdown statistics $\widehat{B}$ of the projection test with $J=40$; several values of $J_0$ are included to show low sensitivity to the smoothing parameter.
 We form $\mathcal{X}$ using a grid of 3000 elements evenly spaced between $\pm 6.5$ plus the scalar 9999.
 Discretization incurs error $\mathcal{E}(L,\delta)=0.00063$, which is already accounted for in $\widehat{B}$ and the $p$-value.
